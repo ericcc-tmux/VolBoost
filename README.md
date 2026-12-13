@@ -1,6 +1,6 @@
 # Volume Booster (Android)
 
-Boosts everything the phone plays (speaker, wired and Bluetooth headphones) with a big slider from +0 to +60 dB.
+Boosts everything the phone plays (speaker, wired and Bluetooth headphones) with a big slider from +0 to +150 dB.
 
 ## Option A: Android Studio
 1. Unzip, then File > Open > pick the `VolumeBooster` folder.

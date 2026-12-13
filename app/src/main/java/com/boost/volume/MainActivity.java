@@ -130,7 +130,7 @@ public class MainActivity extends Activity {
         panel.addView(percentText);
 
         slider = new SeekBar(this);
-        slider.setMax(Boost.MAX_MB / 50);   // 0.5 dB steps
+        slider.setMax(Boost.MAX_MB / 50);   // 0.5 dB steps (300 steps)
         slider.setProgress(prefs.getInt(BoostService.KEY_GAIN_MB, 1000) / 50);
         slider.setScaleY(2.2f);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -146,7 +146,7 @@ public class MainActivity extends Activity {
         });
 
         LinearLayout scale = new LinearLayout(this);
-        String[] marks = {"0", "+15", "+30", "+45", "+60 dB"};
+        String[] marks = {"0", "+40", "+75", "+110", "+150 dB"};
         for (int i = 0; i < marks.length; i++) {
             TextView m = text(marks[i], 12, MUTED, false);
             m.setGravity(i == 0 ? Gravity.START : i == marks.length - 1 ? Gravity.END : Gravity.CENTER);
@@ -157,10 +157,10 @@ public class MainActivity extends Activity {
         // Presets
         LinearLayout presets = new LinearLayout(this);
         presets.setPadding(0, dp(14), 0, 0);
-        int[] presetDb = {0, 10, 20, 30, 45, 60};
+        int[] presetDb = {0, 20, 40, 80, 120, 150};
         for (int i = 0; i < presetDb.length; i++) {
             int db = presetDb[i];
-            Button p = button(db == 60 ? "MAX" : "+" + db, PANEL, db >= 30 ? RED : TEXT);
+            Button p = button(db == 150 ? "MAX" : "+" + db, PANEL, db >= 30 ? RED : TEXT);
             p.setTextSize(14);
             p.setOnClickListener(v -> {
                 slider.setProgress(db * 100 / 50);
