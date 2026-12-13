@@ -6,8 +6,8 @@ import java.util.Locale;
 final class Boost {
     private Boost() { }
 
-    /** Max boost on the slider: 150 dB (15000 millibels). */
-    static final int MAX_MB = 15000;
+    /** Max boost on the slider: 320 dB (32000 millibels). */
+    static final int MAX_MB = 32000;
 
     /** Above this the slider turns red: it gets very loud and distorts. */
     static final int DANGER_MB = 2000;
